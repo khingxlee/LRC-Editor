@@ -24,8 +24,7 @@ jobs:
           pip install -r requirements.txt pyinstaller
 
       - name: Build exe
-        run: pyinstaller --noconfirm --clean --noconsole --name AudioToLRC --collect-all faster_whisper --collect-all ctranslate2 --collect-all av --collect-all onnxruntime --collect-all webview --copy-metadata huggingface_hub --copy-metadata tqdm --copy-metadata tokenizers --copy-metadata requests --copy-metadata packaging --copy-metadata filelock app.py
-
+                run: pyinstaller --noconfirm --clean --noconsole --name AudioToLRC --collect-all faster_whisper --collect-all ctranslate2 --collect-all av --collect-all onnxruntime --collect-all webview app.py
       - name: Zip
         shell: pwsh
         run: Compress-Archive -Path dist/AudioToLRC -DestinationPath AudioToLRC-windows.zip
